@@ -1,0 +1,345 @@
+NEW
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  text-align:center;
+  overflow:auto;
+  transition:1s;
+}
+
+/* Containers */
+.container{
+  max-width:700px;
+  margin:auto;
+  padding:40px 20px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:1s;
+}
+.container.show{opacity:1;transform:translateY(0);}
+.hidden{display:none;}
+
+h1,h2{font-family:'Playfair Display',serif;}
+
+/* Buttons */
+button{
+  padding:12px 28px;
+  background:#d6336c;
+  border:none;
+  color:white;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:20px;
+  transition:0.3s;
+}
+button:hover{background:#b02558;transform:scale(1.05);}
+.yesBtn{background:#ff4d6d;font-size:18px;box-shadow:0 0 20px #ff4d6d;}
+.noBtn{background:#999;}
+
+/* Quiz Full Background */
+#quiz.full-bg{
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:0;
+  color:white;
+  text-shadow:1px 1px 3px black;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  transition:1s;
+}
+
+.question{
+  padding:40px 20px;
+}
+.question-bg{
+  background:rgba(0,0,0,0.35);
+  padding:40px 20px;
+  border-radius:15px;
+}
+
+/* Countdown */
+.countdown{
+  font-size:40px;
+  margin-top:30px;
+  color:#d6336c;
+}
+
+/* Popup */
+.overlay{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  top:0;left:0;
+  display:none;
+  backdrop-filter:blur(5px);
+  z-index:900;
+}
+.overlay.show{display:block;}
+
+.popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  transform:scale(0);
+  background:url('us.jpg') no-repeat center center;
+  background-size:cover;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  z-index:1000;
+  transition:0.6s;
+}
+.popup.show{transform:scale(1);}
+.popup h2,.popup p{
+  color:white;
+  text-shadow:2px 2px 5px black;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  color:#ff4d6d;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Slideshow */
+.slideshow{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:black;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:5000;
+}
+.slideshow img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  animation:fadeEffect 2s ease-in-out;
+}
+@keyframes fadeEffect{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Welcome Screen -->
+<div class="container show" id="welcome">
+  <h1 id="typing"></h1>
+
+  <video width="100%" autoplay muted loop style="border-radius:15px;margin:20px 0;">
+    <source src="welcome.mp4" type="video/mp4">
+  </video>
+
+  <button onclick="startQuiz()">Start 💖</button>
+</div>
+
+<!-- Quiz -->
+<div class="container hidden" id="quiz">
+  <h2>Our Love Quiz 💕</h2>
+
+  <div class="question" id="q1">
+    <div class="question-bg">
+      <p>1. Who am I for you?</p>
+       <label><input type="radio" name="q1" value="A"> Boy Friend</label><br>
+      <label><input type="radio" name="q1" value="B"> Husband</label><br>
+      <label><input type="radio" name="q1" value="C"> Best Friend</label><br>
+      <label><input type="radio" name="q1" value="D"> All 🤪</label><br>
+      <button onclick="checkAnswer(1)">Next ➡️</button>
+    </div>
+  </div>
+
+  <div class="question hidden" id="q2">
+    <div class="question-bg">
+      <label><input type="radio" name="q2" value="A"> 1 year</label><br>
+      <label><input type="radio" name="q2" value="B"> 2 years</label><br>
+      <label><input type="radio" name="q2" value="C"> 2.5 years</label><br>
+      <label><input type="radio" name="q2" value="D"> 1.5 years</label><br>
+      <button onclick="checkAnswer(2)">Next ➡️</button>
+    </div>
+  </div>
+
+  <div class="question hidden" id="q3">
+    <div class="question-bg">
+      <p>3. Enthuva ninte vaykakath😂?</p>
+      <label><input type="radio" name="q3" value="A"> Njan 😁</label><br>
+      <label><input type="radio" name="q3" value="B"> Porotta vallom🤔</label><br>
+      <label><input type="radio" name="q3" value="C"> Entaduth ini valla deshyavum anooo?</label><br>
+      <button onclick="checkAnswer(3)">Next ➡️</button>
+    </div>
+  </div>
+
+  <div class="question hidden" id="q4">
+    <div class="question-bg">
+      <p>4. Who is your favorite person?</p>
+      <label><input type="radio" name="q4" value="A"> Me</label><br>
+      <label><input type="radio" name="q4" value="B"> Your Bf</label><br>
+      <label><input type="radio" name="q4" value="C"> Firoz</label><br>
+      <label><input type="radio" name="q4" value="D"> All of the above 😏</label><br>
+      <button onclick="checkAnswer(4)">Finish ❤️</button>
+    </div>
+  </div>
+
+  <div class="countdown" id="countdown"></div>
+</div>
+
+<!-- Popup -->
+<div class="overlay" id="overlay"></div>
+<div class="popup" id="popup">
+  <h2>Will You Be My Valentine Forever? 💍❤️</h2>
+  <p>No matter what your answers were, I choose you. Always. I’m really sorry I can’t be with you this Valentine’s Day. I wish I could hold you close and celebrate together❤️‍🩹❣️.  Ini njn ninte koode illayirunnu ennum paranj No njekkan aan plan enn undenkil manassil vechal mathyy... Dhayryam undel No njekki nokk😁😉</p>
+  <button class="yesBtn" onclick="celebrate()">YES ❤️</button>
+  <button class="noBtn" id="noBtn">No 😢</button>
+</div>
+
+<!-- Slideshow -->
+<div class="slideshow" id="slideshow">
+  <img id="slideImage" src="slide1.jpg">
+</div>
+
+<script>
+
+/* Typing */
+const text="Hey My Love ❤️ I made something special just for you...";
+let i=0;
+(function type(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML+=text[i++];
+    setTimeout(type,50);
+  }
+})();
+
+/* Music */
+const bgMusic=document.getElementById("bgMusic");
+
+/* Question Backgrounds */
+const questionBackgrounds={
+  1:"background1.jpg",
+  2:"background2.jpg",
+  3:"background3.jpg",
+  4:"background4.jpg"
+};
+
+function startQuiz(){
+  bgMusic.play();
+  document.getElementById("welcome").classList.add("hidden");
+  const quiz=document.getElementById("quiz");
+  quiz.classList.remove("hidden");
+  quiz.classList.add("full-bg");
+  quiz.style.backgroundImage=`url(${questionBackgrounds[1]})`;
+  setTimeout(()=>quiz.classList.add("show"),100);
+}
+
+const correctAnswers={1:'D',2:'D',3:'B',4:'D'};
+
+function checkAnswer(q){
+  const radios=document.getElementsByName('q'+q);
+  let selected=null;
+  for(let r of radios) if(r.checked) selected=r.value;
+  if(!selected){alert("Select an option ❤️");return;}
+
+  if(selected===correctAnswers[q]){
+    document.getElementById('q'+q).classList.add("hidden");
+    if(q<4){
+      const quiz=document.getElementById("quiz");
+      quiz.style.backgroundImage=`url(${questionBackgrounds[q+1]})`;
+      document.getElementById('q'+(q+1)).classList.remove("hidden");
+    }else startCountdown();
+  }else alert("Wrong answer 😜 Try again!");
+}
+
+function startCountdown(){
+  let count=3;
+  const cd=document.getElementById("countdown");
+  cd.innerHTML=count;
+  const int=setInterval(()=>{
+    count--;
+    cd.innerHTML=count;
+    if(count===0){
+      clearInterval(int);
+      showPopup();
+    }
+  },1000);
+}
+
+function showPopup(){
+  document.getElementById("overlay").classList.add("show");
+  document.getElementById("popup").classList.add("show");
+}
+
+/* Slideshow */
+const slides=[
+"slide1.jpg","slide2.jpg","slide3.jpg",
+"slide4.jpg","slide5.jpg","slide6.jpg","slide7.jpg"
+];
+
+function celebrate(){
+  document.getElementById("overlay").classList.remove("show");
+  document.getElementById("popup").classList.remove("show");
+
+  const slideshow=document.getElementById("slideshow");
+  const slideImage=document.getElementById("slideImage");
+  slideshow.style.display="flex";
+
+  let index=0;
+  const slideInterval=setInterval(()=>{
+    index++;
+    if(index<slides.length){
+      slideImage.src=slides[index];
+    }else{
+      clearInterval(slideInterval);
+      setTimeout(()=>{
+        alert("Yayyyyy ❤️ I Love You Forever!");
+      },500);
+    }
+  },3000);
+}
+
+/* Moving No Button */
+document.getElementById("noBtn").addEventListener("mouseover",function(){
+  this.style.position="absolute";
+  this.style.left=Math.random()*80+"%";
+  this.style.top=Math.random()*80+"%";
+});
+</script>
+
+</body>
+</html>
